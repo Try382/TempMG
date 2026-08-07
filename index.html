@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Podrás esperar?</title>
+    <style>
+        :root {
+            --glitch-green: #00ff66;
+            --dark-bg: #050f08;
+            --text-color: #e0eee0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Courier New', Courier, monospace;
+            background-color: var(--dark-bg);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Fondo decorado con patrón 404 estático */
+        body::before {
+            content: "404 404 404 404 404 404 404 404 404 404 404 404 404 404 404 404 404 404 404 404 404 404 404 404 404 404 404 404 404 404 404 404 404 404 404 404 404 404 404 404 404 404 404 404 404 404 404 404 404 404 404 404 404 404 404 404 404 404 404 404";
+            position: absolute;
+            font-size: 3.5rem;
+            font-weight: 900;
+            line-height: 1.2;
+            color: rgba(0, 255, 102, 0.04);
+            word-wrap: break-word;
+            width: 150%;
+            height: 150%;
+            top: -25%;
+            left: -25%;
+            transform: rotate(-15deg);
+            pointer-events: none;
+            user-select: none;
+            z-index: 1;
+        }
+
+        /* Efecto Glitch de líneas de escaneo */
+        body::after {
+            content: " ";
+            display: block;
+            position: absolute;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            z-index: 10;
+            background-size: 100% 4px, 6px 100%;
+            pointer-events: none;
+        }
+
+        .container {
+            text-align: center;
+            position: relative;
+            z-index: 5;
+            padding: 2rem;
+            background: rgba(5, 15, 8, 0.85);
+            border: 2px solid rgba(0, 255, 102, 0.2);
+            box-shadow: 0 0 30px rgba(0, 255, 102, 0.1);
+            border-radius: 4px;
+            max-width: 90%;
+            width: 500px;
+        }
+
+        /* Animación Glitch para el texto */
+        .glitch-text {
+            font-size: 2.2rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--glitch-green);
+            text-shadow: 0 0 10px rgba(0, 255, 102, 0.5);
+            position: relative;
+            animation: glitch 3s infinite;
+            margin-bottom: 2rem;
+        }
+
+        .countdown {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .time-box {
+            flex: 1;
+            background: rgba(0, 255, 102, 0.05);
+            padding: 1rem 0.5rem;
+            border: 1px solid rgba(0, 255, 102, 0.3);
+        }
+
+        .number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #ffffff;
+            display: block;
+            text-shadow: 0 0 5px rgba(255,255,255,0.3);
+        }
+
+        .label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: var(--glitch-green);
+            opacity: 0.8;
+            margin-top: 0.5rem;
+            display: block;
+        }
+
+        /* Mensaje final */
+        #message {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #ffffff;
+            text-shadow: 0 0 15px var(--glitch-green), 0 0 30px var(--glitch-green);
+            display: none;
+            letter-spacing: 1px;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes glitch {
+            0% { text-shadow: 2px -2px 0 #ff00c1, -2px 2px 0 #00fff0, 0 0 10px rgba(0, 255, 102, 0.5); }
+            2% { text-shadow: -3px 3px 0 #ff00c1, 3px -3px 0 #00fff0, 0 0 10px rgba(0, 255, 102, 0.5); transform: skewX(-5deg); }
+            4% { text-shadow: 2px 2px 0 #ff00c1, -2px -2px 0 #00fff0; transform: skewX(0deg); }
+            6% { text-shadow: none; transform: skewY(2deg); }
+            8% { transform: skewY(0deg); }
+            100% { text-shadow: 2px -2px 0 #ff00c1, -2px 2px 0 #00fff0, 0 0 10px rgba(0, 255, 102, 0.5); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.03); opacity: 0.8; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1 class="glitch-text">Podrás esperar?</h1>
+        
+        <div id="countdown" class="countdown">
+            <div class="time-box">
+                <span id="days" class="number">00</span>
+                <span class="label">Días</span>
+            </div>
+            <div class="time-box">
+                <span id="hours" class="number">00</span>
+                <span class="label">Horas</span>
+            </div>
+            <div class="time-box">
+                <span id="minutes" class="number">00</span>
+                <span class="label">Min</span>
+            </div>
+            <div class="time-box">
+                <span id="seconds" class="number">00</span>
+                <span class="label">Seg</span>
+            </div>
+        </div>
+
+        <div id="message">Ve a mis estados</div>
+    </div>
+
+    <script>
+        // Definición de la fecha límite (17 de Septiembre de 2026, 05:30 Art/Buenos Aires)
+        // Se utiliza formato ISO con el desplazamiento UTC-3 de Argentina
+        const targetDate = new Date("2026-09-17T05:30:00-03:00").getTime();
+        
+        // Duración de la ventana de visualización posterior (24 horas en milisegundos)
+        const twentyFourHours = 24 * 60 * 60 * 1000;
+
+        function updateTimer() {
+            const now = new Date().getTime();
+            const difference = targetDate - now;
+
+            // Si ya pasó la fecha del evento
+            if (difference <= 0) {
+                // Comprobar si todavía estamos dentro de las 24 horas posteriores
+                if (Math.abs(difference) < twentyFourHours) {
+                    document.getElementById('countdown').style.display = 'none';
+                    document.getElementById('message').style.display = 'block';
+                } else {
+                    // Pasadas las 24 horas, oculta el mensaje o muestra pantalla en blanco/expirado
+                    document.getElementById('countdown').style.display = 'none';
+                    document.getElementById('message').innerText = "...";
+                    document.getElementById('message').style.display = 'block';
+                    clearInterval(intervalId);
+                }
+                return;
+            }
+
+            // Cálculos matemáticos de conversión de tiempo
+            const d = Math.floor(difference / (1000 * 60 * 60 * 24));
+            const h = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const m = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((difference % (1000 * 60)) / 1000);
+
+            // Asignación visual con relleno de ceros iniciales
+            document.getElementById('days').innerText = String(d).padStart(2, '0');
+            document.getElementById('hours').innerText = String(h).padStart(2, '0');
+            document.getElementById('minutes').innerText = String(m).padStart(2, '0');
+            document.getElementById('seconds').innerText = String(s).padStart(2, '0');
+        }
+
+        // Bucle continuo de actualización por segundo
+        const intervalId = setInterval(updateTimer, 1000);
+        updateTimer();
+    </script>
+</body>
+</html>
